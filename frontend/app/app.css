@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Chomsky'; /* Nome que você vai usar no CSS */
-  src: url('fonts/Chomsky.woff') format('woff'), 
-  url('fonts/Chomsky.woff2') format('woff2'),
-  url('fonts/Chomsky.otf') format('truetype');
+  font-family: 'Chomsky';
+  /* Nome que você vai usar no CSS */
+  src: url('fonts/Chomsky.woff') format('woff'),
+    url('fonts/Chomsky.woff2') format('woff2'),
+    url('fonts/Chomsky.otf') format('truetype');
 }
 
 /* Exemplo de uso */
@@ -18,16 +19,17 @@
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
-html,
+/* html,
 body {
   @apply bg-white dark:bg-gray-950;
 
   @media (prefers-color-scheme: dark) {
     color-scheme: dark;
   }
-}
+} */
 
-a, .nav-link {
+a,
+.nav-link {
   text-decoration: none;
   color: black;
 }

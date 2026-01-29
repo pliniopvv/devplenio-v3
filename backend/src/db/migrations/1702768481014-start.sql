@@ -1,0 +1,27 @@
+CREATE TABLE `devpleniocom_db01`.`carousel`
+(`id` INT NOT NULL AUTO_INCREMENT ,
+`imagem` VARCHAR(255) NOT NULL ,
+`create_at` DATETIME NOT NULL ,
+`update_at` DATETIME NOT NULL ,
+PRIMARY KEY (`id`)) ENGINE = MyISAM;
+
+CREATE TABLE `simplepost` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `title` VARCHAR(255) NOT NULL,
+    `description` VARCHAR(255) NOT NULL,
+    `initialDate` VARCHAR(255) NOT NULL,
+    `finalDate` VARCHAR(255) NOT NULL,
+  `create_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+PRIMARY KEY (`id`)) ENGINE = MyISAM;
+
+CREATE TABLE `user`(
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `username` VARCHAR(255) NOT NULL,
+    `password` VARCHAR(255) NOT NULL,
+  `create_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT `UQ_78a916df40e02a9deb1c4b75edb` UNIQUE(`username`),
+PRIMARY KEY (`id`)) ENGINE = MyISAM;
+
+ALTER TABLE `simplepost` CHANGE `description` `description` TEXT CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL;
