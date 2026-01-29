@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { JournalFont } from "./JournalFont";
 import Hamburguer from "./Hamburguer";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 function makeLink({ isOpen }: any, href: string, label: string) {
     return <div>

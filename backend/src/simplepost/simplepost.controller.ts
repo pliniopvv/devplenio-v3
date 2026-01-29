@@ -6,7 +6,7 @@ import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 
 @Controller('simplepost')
 export class SimplepostController {
-  constructor(private readonly simplepostService: SimplepostService) {}
+  constructor(private readonly simplepostService: SimplepostService) { }
 
   @UseGuards(JwtAuthGuard)
   @Post()
@@ -17,6 +17,19 @@ export class SimplepostController {
   @Get()
   findAll() {
     return this.simplepostService.findAll();
+  }
+
+  @Get('pagined')
+  findPagined(@Param('size') size = 10, @Param('page') page = 1) {
+    return this.simplepostService.pagined(size, page)
+      .then(([data, total]) => {
+        return {
+          data,
+          total,
+          page,
+          lastPage: Math.ceil(total / size)
+        }
+      });
   }
 
   @UseGuards(JwtAuthGuard)

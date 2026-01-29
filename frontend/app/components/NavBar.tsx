@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Dropdown, NavLink } from "reactstrap";
 import { DropdownItem, DropdownMenu, DropdownToggle, Nav, NavItem } from "reactstrap";
 import { JournalFont } from "./JournalFont";
+import { Link } from "react-router-dom";
 
 export default function NavBar({ ...args }: any) {
 
@@ -10,10 +11,8 @@ export default function NavBar({ ...args }: any) {
     const [selected, setSelected] = useState('home');
 
     const makeLink = (href: string, label: string) => {
-        return <NavItem>
-            <NavLink href={href} active={selected == label}>
-                <JournalFont>{label}</JournalFont>
-            </NavLink>
+        return <NavItem onClick={() => setSelected(label)}>
+            <Link className={`nav-link ${selected == label ? 'active' : ''}`} to={href}><JournalFont>{label}</JournalFont></Link>
         </NavItem>
     }
 

@@ -3,7 +3,7 @@ import { CreateSimplepostDto } from './dto/create-simplepost.dto';
 import { UpdateSimplepostDto } from './dto/update-simplepost.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { SimplePost } from 'src/simplepost/entities/SimplePost.entity';
-import { Repository } from 'typeorm';
+import { OrderedBulkOperation, Repository } from 'typeorm';
 
 @Injectable()
 export class SimplepostService {
@@ -24,8 +24,18 @@ export class SimplepostService {
     return this.simplePostRepository.find();
   }
 
+  pagined(size, page) {
+    return this.simplePostRepository.findAndCount({
+      skip: size * (page - 1),
+      take: page,
+      order: {
+        create_at: 'DESC'
+      }
+    });
+  }
+
   findOne(id: number) {
-    return this.simplePostRepository.findOne({where: { id }});
+    return this.simplePostRepository.findOne({ where: { id } });
   }
 
   update(id: number, updateSimplepostDto: UpdateSimplepostDto) {
