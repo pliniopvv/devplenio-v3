@@ -41,7 +41,7 @@ export default function NavBar({ ...args }: any) {
         <Nav tabs className="justify-center">
             {makeLink('/', 'Home')}
             {makeLink('/historico', 'Histórico')}
-            {makeLink('/snippets', 'Snippets')}
+            {/* {makeLink('/snippets', 'Snippets')} */}
             {/* {makeDropdown('Dropdown', [
                 ['#link', 'label']
             ])} */}

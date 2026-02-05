@@ -17,7 +17,8 @@ const ___NAME_BACKEND = "backend";
 
 const ___DIR_FRONTEND = `../${___NAME_FRONTEND}`;
 const ___DIR_BACKEND = `../${___NAME_BACKEND}`;
-const ___CMD_COMPILE_FRONTEND = "ng build --configuration=production";
+// const ___CMD_COMPILE_FRONTEND = "ng build --configuration=production"; #Angular 
+const ___CMD_COMPILE_FRONTEND = "npm run build"; // react-router
 const ___CMD_COMPILE_BACKEND = "nest build";
 
 const ___DIR_PUBLISH = "../publish";
@@ -50,7 +51,7 @@ gulp.task("compile", parallel(compile_frontend, compile_backend));
  * CLEAN
  */
 async function clean_frontend(cb) {
-  return await src(`${___DIR_FRONTEND}/dist`, {
+  return await src(`${___DIR_FRONTEND}/build`, {
     read: false,
     allowEmpty: true,
   }).pipe(clean({ force: true }));
@@ -76,7 +77,7 @@ gulp.task("clean", parallel(publish_clean, clean_backend, clean_frontend));
  * publish "PUBLISH"
  */
 async function publish_frontend(cb) {
-  return await src(`../${___NAME_FRONTEND}/dist/${___NAME_FRONTEND}/**/*`).pipe(
+  return await src(`../${___NAME_FRONTEND}/build/client/**/*`).pipe(
     dest(`${___DIR_PUBLISH}${___DIR_PUBLISH_FRONTEND}`)
   );
 }
@@ -147,6 +148,11 @@ function wait(cb) {
 }
 gulp.task("wait1000", wait);
 
+async function includes(cb) {
+  return await src(`../includes/**/*`, { dot: true, recursive: true })
+    .pipe(dest(`${___DIR_PUBLISH}/`));
+}
+gulp.task("inject_includes", includes);
 /**
  * BUILD
  */
@@ -162,6 +168,7 @@ export const build = series(
   "wait1000",
   "publish",
   "wait1000",
+  "inject_includes",
   "deploy"
 );
 export default build;
