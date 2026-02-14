@@ -2,7 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { FirebaseService } from './firebase.service';
 import { FirebaseDevice } from './entities/firebase.entity';
 
-@Controller('firebase')
+@Controller('notification')
 export class FirebaseController {
   constructor(private readonly firebaseService: FirebaseService) { }
 
@@ -31,8 +31,9 @@ export class FirebaseController {
     return this.firebaseService.remove(+id);
   }
 
-  @Post('send-notification')
-  sendNotification(@Body() notificationData: any) {
-    return this.firebaseService.sendNotification(notificationData);
+  @Post('send')
+  sendNotification(@Body() data: { token: string; title: string; body: string }) {
+    console.log('Enviando notificação com os seguintes dados:', data);
+    return this.firebaseService.sendNotification(data.token, data.title, data.body);
   }
 }

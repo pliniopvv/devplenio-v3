@@ -2,28 +2,46 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FirebaseDevice } from './entities/firebase.entity';
 import { Repository } from 'typeorm';
-import admin from 'firebase-admin';
+import * as admin from 'firebase-admin';
+import * as fs from 'fs';
 
 @Injectable()
 export class FirebaseService {
+  private messaging: admin.messaging.Messaging;
 
   constructor(
     @InjectRepository(FirebaseDevice) private readonly repository: Repository<FirebaseDevice>,
   ) {
-    admin.initializeApp({
-      credential: admin.credential.applicationDefault(),
-    });
-    // const message = {
-    //   token: "TOKEN_DO_DISPOSITIVO",
-    //   notification: { title: "Olá!", body: "Notificação enviada pelo servidor 🚀" }
-    // };
 
-    // admin.messaging()
-    //   .send(message)
-    //   .then((response) =>
-    //     console.log("Mensagem enviada:", response))
-    //   .catch((error) =>
-    //     console.error("Erro:", error));
+    try {
+      const serviceAccount = JSON.parse(
+        fs.readFileSync('src/firebase/devplenio-notifications-firebase-adminsdk-fbsvc-b52d35393e.json', 'utf8')
+      )
+      admin.initializeApp({
+        credential: admin.credential.cert(serviceAccount)
+      });
+      this.messaging = admin.messaging();
+    } catch (error) {
+      console.error('Erro ao inicializar o Firebase Admin SDK:', error);
+    }
+
+  }
+
+  async sendNotification(token: string, title: string, body: string) {
+    const message = {
+      notification: {
+        title: title,
+        body: body,
+      },
+      token: token,
+    };
+    try {
+      const response = await this.messaging.send(message);
+      console.log('Notificação enviada com sucesso:', response);
+      return response;
+    } catch (error) {
+      console.error('Erro ao enviar notificação:', error);
+    }
   }
 
   create(createFirebaseDto: FirebaseDevice) {
@@ -44,18 +62,5 @@ export class FirebaseService {
 
   remove(id: number) {
     return this.repository.delete(id);
-  }
-
-  sendNotification(notificationData: any) {
-    const message = { topic: "promoções", notification: { title: "Oferta especial!", body: "Confira nossas promoções de hoje 🚀" } };
-    admin.messaging().send(message)
-      .then((response) => {
-        console.log("Mensagem enviada para o tópico:", response);
-      })
-      .catch((error) => {
-        console.error("Erro ao enviar:", error);
-      });
-    console.log('Sending notification with data:', notificationData);
-    return { success: true, message: 'Notification sent' };
   }
 }
