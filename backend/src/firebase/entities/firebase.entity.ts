@@ -6,5 +6,8 @@ export class FirebaseDevice {
     id: number;
 
     @Column()
-    Token: string;
+    deviceName: string;
+
+    @Column()
+    token: string;
 }

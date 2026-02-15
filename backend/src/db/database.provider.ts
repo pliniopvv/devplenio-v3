@@ -3,10 +3,11 @@ import { Carousel } from 'src/model/Carousel';
 import { SimplePost } from 'src/simplepost/entities/SimplePost.entity';
 import { start1702768481014 } from './migrations/1702768481014-start';
 import { User } from 'src/users/User.entity';
+import { FirebaseDevice } from 'src/firebase/entities/firebase.entity';
 
 const env = process.env.ENV;
 
-const entities = [Carousel, User, SimplePost];
+const entities = [Carousel, User, SimplePost, FirebaseDevice];
 
 const configSQLite: TypeOrmModuleOptions = {
   type: 'sqlite',

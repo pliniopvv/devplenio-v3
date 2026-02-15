@@ -15,7 +15,7 @@ export class FirebaseService {
 
     try {
       const serviceAccount = JSON.parse(
-        fs.readFileSync('src/firebase/devplenio-notifications-firebase-adminsdk-fbsvc-b52d35393e.json', 'utf8')
+        fs.readFileSync(process.env.FIREBASE_CONFIG, 'utf8')
       )
       admin.initializeApp({
         credential: admin.credential.cert(serviceAccount)

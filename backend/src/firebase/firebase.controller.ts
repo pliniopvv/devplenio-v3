@@ -6,7 +6,7 @@ import { FirebaseDevice } from './entities/firebase.entity';
 export class FirebaseController {
   constructor(private readonly firebaseService: FirebaseService) { }
 
-  @Post('register-token')
+  @Post('register')
   create(@Body() createFirebaseDto: FirebaseDevice) {
     return this.firebaseService.create(createFirebaseDto);
   }
