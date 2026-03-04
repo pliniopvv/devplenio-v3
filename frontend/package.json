@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "react-router build --mode production",
+    "_postbuild": "xcopy build\\client\\* ..\\publish\\public\\ /S /Y",
     "build:dev": "react-router build",
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",

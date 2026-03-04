@@ -4,17 +4,28 @@ import { SimplePost } from 'src/simplepost/entities/SimplePost.entity';
 import { start1702768481014 } from './migrations/1702768481014-start';
 import { User } from 'src/users/User.entity';
 import { FirebaseDevice } from 'src/firebase/entities/firebase.entity';
+import { Employment1745716439330 } from './migrations/1745716439330-employment';
+import { FirebaseDevice1769292102981 } from './migrations/1769292102981-firebaseDevice';
+import { UpdateFirebase1771177738307 } from './migrations/1771177738307-updateFirebase';
+import { Company } from 'src/employment/company/entities/company.entity';
+import { Vacancy } from 'src/employment/entities/vacancy.entity';
 
 const env = process.env.ENV;
 
-const entities = [Carousel, User, SimplePost, FirebaseDevice];
+export const entities = [Carousel, User, SimplePost, Company, Vacancy, FirebaseDevice];
+export const migrations = [
+    start1702768481014,
+    Employment1745716439330,
+    FirebaseDevice1769292102981,
+    UpdateFirebase1771177738307
+]
 
 const configSQLite: TypeOrmModuleOptions = {
   type: 'sqlite',
   database: process.env.DATABASE,
   entities: entities,
   synchronize: false,
-  migrations: [start1702768481014],
+  migrations:migrations,
 };
 const configMYSql: TypeOrmModuleOptions = {
   type: 'mysql',
@@ -25,7 +36,7 @@ const configMYSql: TypeOrmModuleOptions = {
   database: process.env.DB_DATABASE,
   entities: entities,
   synchronize: false,
-  migrations: [start1702768481014]
+  migrations:migrations,
 };
 
 

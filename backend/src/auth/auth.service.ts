@@ -1,7 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from 'src/users/Users.service';
-import * as md5 from 'md5';
+import md5 from 'md5';
 
 @Injectable()
 export class AuthService {

@@ -1,3 +1,4 @@
+import logo from "/assets/imgs/logo.png";
 import { useState } from "react";
 import { Dropdown, NavLink } from "reactstrap";
 import { DropdownItem, DropdownMenu, DropdownToggle, Nav, NavItem } from "reactstrap";
@@ -34,6 +35,9 @@ export default function NavBar({ ...args }: any) {
 
     return <div className="">
         <JournalFont>
+            <div className="flex justify-content-center">
+                <img src={logo} width="100px" ></img>
+            </div>
             <div className="flex justify-center text-5xl">
                 DevPlenio
             </div>

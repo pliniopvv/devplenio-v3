@@ -1,0 +1,19 @@
+RewriteEngine on
+
+# [optional] redirect http to https (provided you have certificate configured)
+# RewriteCond %{SERVER_PORT} 80
+# RewriteRule ^(.*)$ https://yourwebsite.com/$1 [R,L]
+
+# [spa-implementation] route admin requests to admin subdirectory index.html
+# in this case, simply replace `admin` with your subdirectory folder name
+#RewriteCond %{REQUEST_URI} admin
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteCond %{REQUEST_FILENAME} !-d
+#RewriteRule  ^(.*)$ /admin/index.html?path=$1 [NC,L,QSA]
+
+# [spa-implementation] route all requests to index.html to use client-side routing
+
+RewriteCond %{REQUEST_URI} !^/api.*
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /index.html?path=$1 [NC,L,QSA]

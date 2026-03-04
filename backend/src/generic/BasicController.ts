@@ -1,5 +1,5 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { IGenericService } from './IGenericService';
+import type { IGenericService } from './IGenericService';
 
 @Controller()
 export class BasicController<T> {

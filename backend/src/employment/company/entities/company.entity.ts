@@ -1,4 +1,4 @@
-import { User } from "./../../../users/User.entity";
+import { User } from "../../../users/User.entity";
 import { Column, Entity, JoinTable, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()

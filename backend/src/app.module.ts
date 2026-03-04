@@ -7,8 +7,9 @@ import { SimplepostModule } from './simplepost/simplepost.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/Users.module';
 import { FirebaseModule } from './firebase/firebase.module';
+import { DatabaseModule } from './database/database.module';
 
-let importsArray = [Database, SimplepostModule, AuthModule, UsersModule, FirebaseModule];
+let importsArray = [Database, SimplepostModule, AuthModule, UsersModule, FirebaseModule, DatabaseModule];
 if (process.env.Env == 'Production')
   importsArray.push(
     ServeStaticModule.forRoot({

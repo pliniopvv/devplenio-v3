@@ -1,4 +1,4 @@
-import { User } from './../users/User.entity';
+import { User } from '../users/User.entity';
 import { SimplePost } from '../simplepost/entities/SimplePost.entity';
 import { Carousel } from './../model/Carousel';
 import { Company } from './../employment/company/entities/company.entity';

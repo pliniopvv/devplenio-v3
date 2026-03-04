@@ -3,7 +3,7 @@ import { IGenericService } from 'src/generic/IGenericService';
 import { User } from './User.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import * as md5 from 'md5';
+import md5 from 'md5';
 
 @Injectable()
 export class UsersService implements IGenericService<User> {
